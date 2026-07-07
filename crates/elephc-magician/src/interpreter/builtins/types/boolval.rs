@@ -11,6 +11,6 @@ eval_builtin! {
     name: "boolval",
     area: Types,
     params: [value],
-    direct: Boolval,
-    values: Boolval,
+    direct: Cast,
+    values: Cast,
 }
