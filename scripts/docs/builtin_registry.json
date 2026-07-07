@@ -3332,11 +3332,13 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_boolval",
-      "codegen_line": 586,
+      "codegen_line": 1175,
       "notes": [
         "Lowers `boolval()` using the same concrete scalar PHP truthiness rules as `IsTruthy`."
       ],
-      "runtime_helpers": [],
+      "runtime_helpers": [
+        "__rt_mixed_cast_bool"
+      ],
       "sig_arm": null,
       "sig_file": "src/builtins/types/boolval.rs",
       "sig_line": null
@@ -4023,9 +4025,9 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/attributes.rs",
       "codegen_function": "lower_class_attribute_args",
-      "codegen_line": 52,
+      "codegen_line": 62,
       "notes": [
-        "Lowers `class_attribute_args(class, attr)` into an indexed Mixed array."
+        "Lowers `class_attribute_args(class, attr)` into a Mixed PHP argument array."
       ],
       "runtime_helpers": [],
       "sig_arm": null,
@@ -4067,7 +4069,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/attributes.rs",
       "codegen_function": "lower_class_attribute_names",
-      "codegen_line": 36,
+      "codegen_line": 46,
       "notes": [
         "Lowers `class_attribute_names(class)` into an indexed string array."
       ],
@@ -4104,9 +4106,9 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_class_like_exists",
-      "codegen_line": 293,
+      "codegen_line": 583,
       "notes": [
-        "Lowers AOT class/interface/enum existence checks for literal names."
+        "Lowers AOT class/interface/enum existence checks for literal or dynamic string names."
       ],
       "runtime_helpers": [],
       "sig_arm": null,
@@ -4148,7 +4150,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/attributes.rs",
       "codegen_function": "lower_class_get_attributes",
-      "codegen_line": 68,
+      "codegen_line": 78,
       "notes": [
         "Lowers `class_get_attributes(class)` into an array of `ReflectionAttribute` objects."
       ],
@@ -4528,7 +4530,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_count",
-      "codegen_line": 439,
+      "codegen_line": 1024,
       "notes": [
         "Lowers `count(array)` for concrete array values by reading the runtime length header.",
         "Called from `crate::builtins::array::count` (the registry home) via a thin wrapper.",
@@ -4894,7 +4896,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_define",
-      "codegen_line": 82,
+      "codegen_line": 372,
       "notes": [
         "Lowers `define(\"NAME\", value)` with the duplicate-name runtime guard."
       ],
@@ -4938,7 +4940,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_defined",
-      "codegen_line": 261,
+      "codegen_line": 551,
       "notes": [
         "Lowers `defined(\"NAME\")` for compile-time string constant names."
       ],
@@ -5172,7 +5174,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_empty",
-      "codegen_line": 618,
+      "codegen_line": 1217,
       "notes": [
         "Lowers `empty()` for concrete scalar and array-like operands."
       ],
@@ -5211,9 +5213,9 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_class_like_exists",
-      "codegen_line": 293,
+      "codegen_line": 583,
       "notes": [
-        "Lowers AOT class/interface/enum existence checks for literal names."
+        "Lowers AOT class/interface/enum existence checks for literal or dynamic string names."
       ],
       "runtime_helpers": [],
       "sig_arm": null,
@@ -6295,11 +6297,12 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_floatval",
-      "codegen_line": 556,
+      "codegen_line": 1141,
       "notes": [
         "Lowers `floatval()` for concrete scalar operands."
       ],
       "runtime_helpers": [
+        "__rt_mixed_cast_float",
         "__rt_str_to_number"
       ],
       "sig_arm": null,
@@ -7094,7 +7097,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_function_exists",
-      "codegen_line": 276,
+      "codegen_line": 566,
       "notes": [
         "Lowers `function_exists(\"name\")` for compile-time string names.",
         "Recognizes user functions, externs, catalog builtins, and the date/time procedural aliases",
@@ -7219,7 +7222,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_get_declared_names",
-      "codegen_line": 388,
+      "codegen_line": 395,
       "notes": [
         "Lowers `get_declared_classes/interfaces/traits()` using the shared declaration registry."
       ],
@@ -7248,7 +7251,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_get_declared_names",
-      "codegen_line": 388,
+      "codegen_line": 395,
       "notes": [
         "Lowers `get_declared_classes/interfaces/traits()` using the shared declaration registry."
       ],
@@ -7277,7 +7280,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_get_declared_names",
-      "codegen_line": 388,
+      "codegen_line": 395,
       "notes": [
         "Lowers `get_declared_classes/interfaces/traits()` using the shared declaration registry."
       ],
@@ -7343,7 +7346,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_get_resource_id",
-      "codegen_line": 424,
+      "codegen_line": 431,
       "notes": [
         "Lowers `get_resource_id(resource)` by unboxing the native handle and making it one-based."
       ],
@@ -7380,7 +7383,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_get_resource_type",
-      "codegen_line": 412,
+      "codegen_line": 419,
       "notes": [
         "Lowers `get_resource_type(resource)` to elephc's current resource type label."
       ],
@@ -7815,7 +7818,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_gettype",
-      "codegen_line": 129,
+      "codegen_line": 419,
       "notes": [
         "Lowers `gettype(value)` for statically concrete PHP types."
       ],
@@ -9234,9 +9237,9 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_class_like_exists",
-      "codegen_line": 293,
+      "codegen_line": 583,
       "notes": [
-        "Lowers AOT class/interface/enum existence checks for literal names."
+        "Lowers AOT class/interface/enum existence checks for literal or dynamic string names."
       ],
       "runtime_helpers": [],
       "sig_arm": null,
@@ -9278,7 +9281,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_intval",
-      "codegen_line": 523,
+      "codegen_line": 1108,
       "notes": [
         "Lowers `intval()` for concrete scalar operands."
       ],
@@ -9409,7 +9412,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_array",
-      "codegen_line": 1002,
+      "codegen_line": 1601,
       "notes": [
         "Lowers `is_array()`: true for statically-known arrays/hashes, or a boxed Mixed/Union value",
         "whose runtime tag is an indexed (4) or associative (5) array. An `iterable`-typed value is",
@@ -9448,7 +9451,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_static_type_predicate",
-      "codegen_line": 736,
+      "codegen_line": 1335,
       "notes": [
         "Lowers a static `is_*` predicate for concrete non-Mixed values."
       ],
@@ -9485,14 +9488,13 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_callable",
-      "codegen_line": 319,
+      "codegen_line": 712,
       "notes": [
         "Lowers `is_callable(value)` through static lookup or runtime callable-shape helpers."
       ],
       "runtime_helpers": [
         "__rt_is_callable_array",
-        "__rt_is_callable_assoc",
-        "__rt_is_callable_object"
+        "__rt_is_callable_assoc"
       ],
       "sig_arm": null,
       "sig_file": "src/builtins/types/is_callable.rs",
@@ -9687,7 +9689,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_static_type_predicate",
-      "codegen_line": 736,
+      "codegen_line": 1335,
       "notes": [
         "Lowers a static `is_*` predicate for concrete non-Mixed values."
       ],
@@ -9761,7 +9763,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_static_type_predicate",
-      "codegen_line": 736,
+      "codegen_line": 1335,
       "notes": [
         "Lowers a static `is_*` predicate for concrete non-Mixed values."
       ],
@@ -9798,7 +9800,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_iterable",
-      "codegen_line": 794,
+      "codegen_line": 1393,
       "notes": [
         "Lowers `is_iterable()` for concrete values and boxed Mixed payloads."
       ],
@@ -9914,7 +9916,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_null_builtin",
-      "codegen_line": 992,
+      "codegen_line": 1591,
       "notes": [
         "Lowers `is_null()` for concrete scalar values and boxed Mixed payloads."
       ],
@@ -9988,7 +9990,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_object",
-      "codegen_line": 1017,
+      "codegen_line": 1616,
       "notes": [
         "Lowers `is_object()`: true for statically-known objects, or a boxed Mixed/Union value whose",
         "runtime tag is an object (6)."
@@ -10067,7 +10069,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins/types.rs",
       "codegen_function": "lower_is_resource",
-      "codegen_line": 400,
+      "codegen_line": 407,
       "notes": [
         "Lowers `is_resource(value)` for static resources and boxed Mixed resource cells."
       ],
@@ -10104,7 +10106,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_is_scalar",
-      "codegen_line": 1033,
+      "codegen_line": 1632,
       "notes": [
         "Lowers `is_scalar()`: true for int/float/string/bool, a non-null tagged scalar, or a boxed",
         "Mixed/Union value whose runtime tag is int (0), string (1), float (2), or bool (3). Null,",
@@ -10143,7 +10145,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_static_type_predicate",
-      "codegen_line": 736,
+      "codegen_line": 1335,
       "notes": [
         "Lowers a static `is_*` predicate for concrete non-Mixed values."
       ],
@@ -12129,7 +12131,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_phpversion",
-      "codegen_line": 251,
+      "codegen_line": 541,
       "notes": [
         "Lowers `phpversion()` as the compiler package version string."
       ],
@@ -17539,7 +17541,7 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_strlen",
-      "codegen_line": 493,
+      "codegen_line": 1078,
       "notes": [
         "Lowers `strlen()` by coercing string-like values and returning the byte length."
       ],
@@ -18373,9 +18375,9 @@
       "checker_line": null,
       "codegen_file": "src/codegen/lower_inst/builtins.rs",
       "codegen_function": "lower_class_like_exists",
-      "codegen_line": 293,
+      "codegen_line": 583,
       "notes": [
-        "Lowers AOT class/interface/enum existence checks for literal names."
+        "Lowers AOT class/interface/enum existence checks for literal or dynamic string names."
       ],
       "runtime_helpers": [],
       "sig_arm": null,
